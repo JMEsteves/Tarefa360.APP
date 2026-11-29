@@ -1,12 +1,15 @@
 import { HTTPClient } from "./client";
 
+// Rotas do SprintController: [Route("api/[controller]")]
+// O baseURL do HTTPClient deve terminar em /api (ex.: https://localhost:7001/api).
+
 const SprintAPI = {
 
-    async obterAsync (sprintId)
+    async obterAsync(sprintId)
     {
-        try 
+        try
         {
-            const response = await HTTPClient.get(`/Sprint/Obter/${sprintId}`);
+            const response = await HTTPClient.get(`/api/Sprint/${sprintId}`);
             return response.data;
         }
         catch (error)
@@ -17,11 +20,11 @@ const SprintAPI = {
     },
 
 
-    async listarAsync ()
+    async listarAsync()
     {
-        try 
+        try
         {
-            const response = await HTTPClient.get(`/Sprint/Listar`);
+            const response = await HTTPClient.get(`/api/Sprint`);
             return response.data;
         }
         catch (error)
@@ -32,39 +35,45 @@ const SprintAPI = {
     },
 
 
-    async criarAsync (nome, projetoId, dataInicio, dataFinal, situacao)
+    async criarAsync(nome, projetoId, dataInicio, dataFinal, situacao)
     {
-        try 
+        try
         {
             const sprintCriar = {
                 Nome: nome,
-                ProjetoId: projetoId,
+                ProjetoId: Number(projetoId),
                 DataInicio: dataInicio,
                 DataFinal: dataFinal,
                 Situacao: situacao
             };
-            const response = await HTTPClient.post(`/Sprint/Criar`, sprintCriar);
+            const response = await HTTPClient.post(`/api/Sprint`, sprintCriar);
             return response.data;
         }
         catch (error)
         {
-            console.error("Erro ao criar sprint: ", error);
+            console.error("Erro ao criar sprint:", {
+                url: (error.config?.baseURL || "") + (error.config?.url || ""),
+                metodo: error.config?.method,
+                status: error.response?.status,
+                resposta: error.response?.data,
+            });
             throw error;
         }
     },
 
-    async atualizarAsync (sprintId, nome, projetoId, dataInicio, dataFinal, situacao)
+
+    async atualizarAsync(sprintId, nome, projetoId, dataInicio, dataFinal, situacao)
     {
-        try 
+        try
         {
             const sprintAtualizar = {
                 Nome: nome,
-                ProjetoId: projetoId,
+                ProjetoId: Number(projetoId),
                 DataInicio: dataInicio,
                 DataFinal: dataFinal,
                 Situacao: situacao
             };
-            const response = await HTTPClient.put(`/Sprint/Atualizar/${sprintId}`, sprintAtualizar);
+            const response = await HTTPClient.put(`/api/Sprint/${sprintId}`, sprintAtualizar);
             return response.data;
         }
         catch (error)
@@ -74,11 +83,12 @@ const SprintAPI = {
         }
     },
 
-    async deletarAsync (sprintId)
+
+    async deletarAsync(sprintId)
     {
-        try 
+        try
         {
-            const response = await HTTPClient.delete(`/Sprint/Deletar/${sprintId}`);
+            const response = await HTTPClient.delete(`/api/Sprint/${sprintId}`);
             return response.data;
         }
         catch (error)
@@ -88,6 +98,6 @@ const SprintAPI = {
         }
     },
 
-
 };
+
 export default SprintAPI;

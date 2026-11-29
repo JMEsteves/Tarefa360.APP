@@ -16,6 +16,7 @@ import { HomeAdministrador } from './paginas/HomeAdministrador/HomeAdministrador
 import { Sprint } from './paginas/sprint/sprint';
 import { NovaSprint } from "./paginas/novaSprint/novaSprint";
 import { EditarSprint } from './paginas/editarSprint/editarSprint';
+import { UsuariosAdm } from './paginas/usuariosADM/usuariosADM';
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
         <Route path='/sprints' element={<Sprint />} />
         <Route path='/sprint/nova' element={<NovaSprint />} />
         <Route path='/sprint/editar' element={<EditarSprint />} />
+        <Route path='/adm/usuario' element={<UsuariosAdm />} />
       </Routes>
     </BrowserRouter>
   );

@@ -37,8 +37,7 @@ export function NovaSprint() {
     const isFormValid = () => {
         const nomeValido =
             nome.trim().length >= 3 &&
-            nome.trim().length <= 100 &&
-            nomeSemEspeciais.test(nome.trim());
+            nome.trim().length <= 100;
         const projetoValido = projetoSelecionado !== "";
         const datasValidas = dataInicio !== "" && dataFinal !== "" && dataFinal > dataInicio;
         const situacaoValida = situacao !== "";
@@ -51,8 +50,7 @@ export function NovaSprint() {
 
         if (
             nome.trim().length < 3 ||
-            nome.trim().length > 100 ||
-            !nomeSemEspeciais.test(nome.trim())
+            nome.trim().length > 100
         ) {
             alert("O nome deve ter entre 3 e 100 caracteres e não pode conter caracteres especiais");
             return;
@@ -165,7 +163,7 @@ export function NovaSprint() {
                             </Form.Select>
                         </Form.Group>
 
-                        <Button variant="primary" type="submit" disabled={!isFormValid()}>
+                        <Button variant="primary" type="submit" >
                             Salvar
                         </Button>
                     </Form>

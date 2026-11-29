@@ -22,7 +22,7 @@ export function SidebarAdministrador({children}){
                 </div>
 
                 <div className={style.sidebar_corpo}>
-                    <SideBarItem texto="Usuários" link="/usuarios" logo={<MdGroup/>}/>
+                    <SideBarItem texto="Usuários" link="usuarios" logo={<MdGroup/>}/>
                 </div>
 
                 <div className={style.sidebar_corpo}>
@@ -34,7 +34,7 @@ export function SidebarAdministrador({children}){
                 </div>
 
                 <div className={style.sidebar_rodape}>
-                    <div className={style.rodape_ajuda}>
+                    <div className={style.rodape_ajuda}>    
                         <MdOutlineHelpOutline/>
                         <span>Ajuda</span>
                     </div>
