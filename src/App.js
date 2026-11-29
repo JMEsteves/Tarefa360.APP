@@ -25,7 +25,7 @@ function App() {
         <Route path='/' element={<Login />} />
         <Route path='/home' element={<Home />} />
         <Route path='/login' element={<Login />} />
-        <Route path='/admin' element={<HomeAdministrador />} />
+        <Route path='/adm' element={<HomeAdministrador />} />
         <Route path='/usuarios' element={<Usuarios />} />
         <Route path='/usuario/novo' element={<NovoUsuario />} />
         <Route path='/usuario/editar' element={<EditarUsuario />} />
@@ -39,7 +39,7 @@ function App() {
         <Route path='/sprints' element={<Sprint />} />
         <Route path='/sprint/nova' element={<NovaSprint />} />
         <Route path='/sprint/editar' element={<EditarSprint />} />
-        <Route path='/adm/usuario' element={<UsuariosAdm />} />
+        <Route path='/adm/usuarios' element={<UsuariosAdm />} />
       </Routes>
     </BrowserRouter>
   );
